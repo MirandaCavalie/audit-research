@@ -1,0 +1,133 @@
+# Reinsurance business classification — deterministic, no LLM.
+#
+# Finding the root "reinsur" anywhere in a 10-K proves nothing: every insurer
+# buys reinsurance, holds reinsurance recoverables and names its reinsurers.
+# Only an affirmative statement that the entity ASSUMES reinsurance risk can
+# put it in this directory. Everything else is needs_evidence, never excluded.
+version: 1
+
+# A registrant's first name token is used as a sentence subject. Generic
+# industry words must never be: "Reinsurance Group of America" would otherwise
+# make the DEFINITION "Reinsurance is an arrangement under which an insurance
+# company, the reinsurer, agrees to indemnify..." read as a self-description.
+entity_short_name_blocklist:
+  [the, a, an, reinsurance, reinsurer, insurance, insurer, group, holding,
+   holdings, company, corporation, national, american, global, general,
+   universal, first, united]
+
+# Sections are tried in order. Risk Factors and the recoverables notes are not
+# section candidates: they discuss reinsurance the entity BUYS.
+sections:
+  - id: item_1_business
+    start: 'item\s+1\.?\s*[-—–:.]?\s*business\b'
+    end: 'item\s+1a\.?\s*[-—–:.]?\s*risk\s+factors\b'
+    min_length: 2000
+    unambiguous_only: false
+  - id: segment_information
+    start: '(?:segment\s+information|reinsurance\s+segment|segment\s+results|underwriting\s+operations)'
+    window: 40000
+    min_length: 0
+    unambiguous_only: false
+  - id: whole_document
+    whole_document: true
+    unambiguous_only: true    # only self-descriptions may match outside a section
+    out_of_section: true
+
+# Ordered by strength. Within the winning section the earliest match of the
+# strongest pattern wins; the index in this list IS the priority.
+positive_signals:
+  - id: self_described_reinsurer
+    pattern: '(?:We|we|The Company|the Company|{entity_short_name})\s+(?:is|are)\s+(?:a|an)\s+(?P<scope>[^.]{0,150}?reinsurer)\b'
+    role: assumes_reinsurance_risk
+    classification: pure_reinsurer
+    extraction_confidence: 0.95
+    unambiguous: true
+    mixed_if_scope_matches: '(?:insurance and reinsurance|reinsurance and insurance)'
+
+  - id: provider_of_reinsurance
+    pattern: '(?:is|are)\s+(?:a|an)\s+[^.]{0,140}?provider of\s+(?P<scope>[^.]{0,160}?reinsurance[^.]{0,40})'
+    role: assumes_reinsurance_risk
+    classification: pure_reinsurer
+    extraction_confidence: 0.9
+    unambiguous: true
+    mixed_if_scope_matches: '(?:insurance and reinsurance|reinsurance and insurance|, insurance)'
+
+  - id: insurance_and_reinsurance_organization
+    pattern: '(?:is|are)\s+(?:a|an)\s+(?P<scope>[^.]{0,120}?(?:reinsurance and insurance|insurance and reinsurance)\s+(?:organization|company|group|underwriter|business|operation))'
+    role: assumes_reinsurance_risk
+    classification: insurance_and_reinsurance_group
+    extraction_confidence: 0.9
+    unambiguous: true
+
+  - id: underwriter_of_reinsurance
+    pattern: '(?:is|are)\s+(?:a|an)\s+(?P<scope>[^.]{0,120}?underwriter of[^.]{0,80}?reinsurance)'
+    role: assumes_reinsurance_risk
+    classification: insurance_and_reinsurance_group
+    extraction_confidence: 0.9
+    unambiguous: true
+
+  - id: provides_reinsurance
+    pattern: '(?:We|we|The Company|the Company|{entity_short_name})\s+(?:provide|provides)\s+(?P<scope>[^.]{0,100}?\breinsurance\b)'
+    role: assumes_reinsurance_risk
+    classification: insurance_and_reinsurance_group
+    extraction_confidence: 0.85
+    unambiguous: false
+
+  - id: writes_or_assumes_reinsurance
+    pattern: '(?:We|we|The Company|the Company|{entity_short_name})\s+(?:write|writes|underwrite|underwrites|assume|assumes)\s+(?P<scope>[^.]{0,80}?\breinsurance\b)'
+    role: assumes_reinsurance_risk
+    classification: insurance_and_reinsurance_group
+    extraction_confidence: 0.85
+    unambiguous: false
+
+  - id: reinsurance_underwriting_units
+    pattern: '(?P<scope>reinsurance segment consists of[^.]{0,90}?reinsurance underwriting units)'
+    role: assumes_reinsurance_risk
+    classification: insurance_holding_with_reinsurance_operations
+    extraction_confidence: 0.85
+    unambiguous: false
+
+  - id: own_reinsurance_operations
+    pattern: '(?P<scope>[Oo]ur\s+[Rr]einsurance\s+(?:segment|segments|businesses|business|operations|group|subsidiaries))\b'
+    role: assumes_reinsurance_risk
+    classification: insurance_holding_with_reinsurance_operations
+    extraction_confidence: 0.8
+    unambiguous: false
+
+  - id: assumed_reinsurance_premiums
+    pattern: '(?P<scope>(?:[Pp]remiums?\s+(?:earned|written)\s+(?:on|from)\s+assumed reinsurance)|(?:[Aa]ssumed reinsurance premiums?\s+(?:earned|written)))'
+    role: assumes_reinsurance_risk
+    classification: insurance_holding_with_reinsurance_operations
+    extraction_confidence: 0.7
+    unambiguous: false
+    always_needs_human_review: true   # a line item is not a business description
+
+# Counter-signals. Recorded as OBSERVED activity (the entity buys reinsurance)
+# and used for the human-review trigger. They can never classify an entity in
+# either direction: "only cedes" is itself a conclusion, and absence of a
+# positive signal inside the scanned sections does not establish it.
+negative_signals:
+  - id: reinsurance_recoverables
+    pattern: 'reinsurance recoverable'
+  - id: ceded_reinsurance
+    pattern: '(?:ceded reinsurance|reinsurance ceded|ceded to[^.]{0,60}?reinsurer)'
+  - id: reinsurance_purchased
+    pattern: '(?:reinsurance|retrocessional)[^.]{0,60}?(?:purchased by us|we purchase|protection[s]? purchased)'
+  - id: our_reinsurers
+    pattern: 'our reinsurers'
+  - id: reinsurance_coverage_renewal
+    pattern: '(?:unable to renew or replace[^.]{0,60}?reinsurance|reinsurance coverage)'
+  - id: counterparty_credit_risk
+    pattern: 'credit risk to our reinsurers'
+
+# What the directory requires to accept an entity.
+acceptance:
+  required_role: assumes_reinsurance_risk
+  rejected_classifications: [cedent_only, unknown]
+  human_review_when:
+    out_of_section: true
+    both_positive_and_negative_signals_in_excerpt: true
+    pattern_flagged: true
+    # A segment-level signal ("our reinsurance businesses") is weaker than a
+    # self-description; below this it is accepted but flagged for a human.
+    extraction_confidence_below: 0.85

@@ -1,0 +1,49 @@
+{
+  "brief_declared_entity_type": "reinsurer",
+  "business_classification": "unknown",
+  "classification_basis": {
+    "extraction_confidence": 0.0,
+    "negative_signals": [
+      "reinsurance_recoverables",
+      "ceded_reinsurance",
+      "our_reinsurers",
+      "reinsurance_coverage_renewal"
+    ],
+    "observed_reinsurance_activities": [
+      "purchases_or_cedes_reinsurance"
+    ],
+    "positive_signals": [],
+    "section_id": null,
+    "signal_id": null
+  },
+  "domiciliary_state": null,
+  "entity_domicile_country": null,
+  "entity_incorporation_jurisdiction": "VA",
+  "filing_regime": "US_SEC",
+  "human_review_reasons": [],
+  "insurance_entity_id": "ie-markel-group",
+  "legal_name": "Markel Group Inc.",
+  "needs_human_review": false,
+  "observed_reinsurance_activities": [
+    "purchases_or_cedes_reinsurance"
+  ],
+  "parent_entity_id": null,
+  "public_identifiers": [
+    {
+      "claim_id": "claim-f804c88898378167",
+      "scheme": "SEC_CIK",
+      "value": "0001096343"
+    }
+  ],
+  "regulator": null,
+  "reinsurance_role": "unknown",
+  "research_scope_jurisdiction": "US",
+  "supporting_claim_ids": [
+    "claim-24a1c761480f6fb3",
+    "claim-6325b12aef90e192",
+    "claim-abb21f2edff1e04c",
+    "claim-f804c88898378167"
+  ],
+  "verification_explanation": "Missing: a primary-source statement that the entity assumes reinsurance risk (declared as 'reinsurer' in the brief; verified classification: unknown). Recorded as missing evidence, not as a statement that the entity fails to qualify.",
+  "verification_status": "needs_evidence"
+}

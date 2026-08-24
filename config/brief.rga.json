@@ -1,0 +1,50 @@
+{
+  "brief_id": "us-reinsurer-audit-providers-n1",
+  "description": "Vertical slice n=1: audit providers evidenced in the SEC filings of a US reinsurer. brief_declared_entity_type and research_scope_jurisdiction are unverified inputs; the filing decides.",
+  "methodology_release_id": "firm-scout-audit-directory-v0",
+  "jurisdictions": [
+    "US"
+  ],
+  "client_types": [
+    "reinsurer"
+  ],
+  "audit_types": [
+    "external_financial_audit",
+    "actuarial_audit"
+  ],
+  "inclusion_floor": {
+    "min_grade": "A",
+    "require_client_type_match": true
+  },
+  "recency_max_age_days": 400,
+  "entity_granularity": "member_firm",
+  "discovery": {
+    "mode": "entity_first_document_traversal",
+    "fan_out": false
+  },
+  "insurance_entities": [
+    {
+      "insurance_entity_id": "ie-rga-inc",
+      "legal_name": "Reinsurance Group of America, Incorporated",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "domiciliary_state": "MO",
+      "sec_cik": "0000898174",
+      "sec_ticker": "RGA",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-rga-reinsurance-co",
+      "legal_name": "RGA Reinsurance Company",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "domiciliary_state": "MO",
+      "parent_entity_id": "ie-rga-inc",
+      "regulator_name": "Missouri Department of Commerce and Insurance",
+      "sec_cik": null,
+      "in_scope": true
+    }
+  ],
+  "excluded_provider_ids": [],
+  "excluded_provider_names": []
+}

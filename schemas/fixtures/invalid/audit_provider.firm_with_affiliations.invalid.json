@@ -1,0 +1,68 @@
+{
+  "affiliations": [
+    {
+      "firm_provider_id": "ap-pcaob-34",
+      "role": "engagement_partner"
+    }
+  ],
+  "aliases": [],
+  "audit_provider_id": "ap-pcaob-1277",
+  "audit_provider_jurisdiction": "unknown",
+  "audit_types": [
+    "external_financial_audit"
+  ],
+  "created_at": "2026-08-24T17:51:53.236852Z",
+  "credentials": [],
+  "display_name": "Ernst & Young Ltd.",
+  "enrichment_gaps": [
+    {
+      "field": "pcaob_registration_status",
+      "reason": "PCAOB registration was not queried in this slice; the filing discloses the firm id but not the registration status at the as_of date.",
+      "status": "needs_evidence"
+    },
+    {
+      "field": "engagement_partner",
+      "reason": "PCAOB Form AP was not retrieved in this slice.",
+      "status": "needs_evidence"
+    },
+    {
+      "field": "appointed_actuary",
+      "reason": "The Statement of Actuarial Opinion is not part of the SEC filing set.",
+      "status": "needs_evidence"
+    }
+  ],
+  "evidence_grade": "A",
+  "human_review_reasons": [
+    "audit_provider_jurisdiction_unknown_no_independent_source",
+    "network_mapping_is_curated_and_not_approved"
+  ],
+  "jurisdiction_basis": "no_independent_source_consulted",
+  "legal_name": "Ernst & Young Ltd.",
+  "listing_explanation": "Verified grade A engagement with verified in-scope entity ie-hamilton-insurance-group, evidenced by a dated primary filing. Whether the appointment continues today is reported separately as currently_engaged.",
+  "listing_status": "qualified",
+  "needs_human_review": true,
+  "network_mapping_approved": false,
+  "network_mapping_basis": "curated",
+  "network_ref": "net-ey",
+  "office_locations": [
+    "Hamilton, Bermuda"
+  ],
+  "provider_type": "firm",
+  "public_contact": {},
+  "registrations": [
+    {
+      "as_of": null,
+      "claim_id": "claim-c266630e528fc73c",
+      "identifier": "1277",
+      "registry": "PCAOB",
+      "status": "firm_id_disclosed_in_filing"
+    }
+  ],
+  "rival_claim_ids": [],
+  "supporting_claim_ids": [
+    "claim-44023f55495b4ae3",
+    "claim-744db370fe24b8ce",
+    "claim-be0480d50532daf4",
+    "claim-fa43ac56dab8323e"
+  ]
+}

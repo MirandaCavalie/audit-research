@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MirandaCavalie/audit-research/main/schemas/audit_provider.schema.json",
+  "title": "AuditProvider (firm-scout)",
+  "description": "One rung of the identity ladder: a member firm (provider_type=firm, anchored on its PCAOB firm id) or a named professional (provider_type=individual). A global NETWORK is deliberately NOT representable here \u2014 it is a label carried in network_ref and can never be a party to an engagement, so a network cannot inherit or confer a member firm's registrations. An office is an attribute (office_locations / the engagement's provider_location), never a provider of its own. listing_status=excluded requires a positive basis; absence of evidence resolves to needs_evidence.",
+  "type": "object",
+  "properties": {
+    "audit_provider_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id"
+    },
+    "provider_type": {
+      "type": "string",
+      "enum": [
+        "firm",
+        "individual"
+      ]
+    },
+    "legal_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "network_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "description": "Branding label only. Never an audit_provider_id, never a party to an engagement."
+    },
+    "affiliations": {
+      "type": "array",
+      "description": "Dated individual-to-firm links. Scalar 'works at' is wrong: engagement partners rotate, which is what makes an engagement historical.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "firm_provider_id": {
+            "$ref": "common.schema.json#/$defs/non_empty_id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "auditor_of_record",
+              "engagement_partner",
+              "appointed_actuary",
+              "examination_consulting_actuary",
+              "participating_firm"
+            ]
+          },
+          "effective_from": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/date_only"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effective_until": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/date_only"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          }
+        },
+        "required": [
+          "firm_provider_id",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "office_locations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "registrations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "registry": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identifier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/date_only"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "claim_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "registry",
+          "identifier",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "designation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "body",
+          "designation",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "audit_types": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "external_financial_audit",
+          "actuarial_audit",
+          "internal_audit_risk_advisory",
+          "regulatory_compliance_audit",
+          "claims_audit",
+          "it_cyber_audit"
+        ]
+      },
+      "default": []
+    },
+    "public_contact": {
+      "type": "object",
+      "default": {}
+    },
+    "listing_status": {
+      "type": "string",
+      "enum": [
+        "qualified",
+        "needs_evidence",
+        "conflicting_evidence",
+        "historical",
+        "excluded"
+      ]
+    },
+    "listing_explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_grade": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/grade"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "supporting_claim_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/non_empty_id"
+      },
+      "default": []
+    },
+    "rival_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "enrichment_gaps": {
+      "type": "array",
+      "description": "Optional enrichment that was not retrieved. Recorded so a gap stays a gap instead of silently becoming a negative.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "needs_evidence"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "field",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/date_time"
+    },
+    "audit_provider_jurisdiction": {
+      "type": "string",
+      "description": "'unknown' unless an independent source establishes it. A signing office is not a legal jurisdiction, and the client's filing regime is not the firm's jurisdiction."
+    },
+    "jurisdiction_basis": {
+      "type": "string"
+    },
+    "network_mapping_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "curated",
+        null
+      ],
+      "description": "Network labels are human curation, not primary evidence."
+    },
+    "network_mapping_approved": {
+      "type": "boolean",
+      "description": "False until a human approves the mapping. A network never affects whether a firm qualifies."
+    },
+    "needs_human_review": {
+      "type": "boolean"
+    },
+    "human_review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "audit_provider_id",
+    "provider_type",
+    "legal_name",
+    "display_name",
+    "listing_status",
+    "listing_explanation",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "listing_status": {
+            "enum": [
+              "qualified",
+              "historical"
+            ]
+          }
+        },
+        "required": [
+          "listing_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "supporting_claim_ids": {
+            "minItems": 1
+          },
+          "evidence_grade": {
+            "$ref": "common.schema.json#/$defs/grade"
+          }
+        },
+        "required": [
+          "supporting_claim_ids",
+          "evidence_grade"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider_type": {
+            "const": "firm"
+          }
+        },
+        "required": [
+          "provider_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "affiliations": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

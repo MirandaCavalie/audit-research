@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MirandaCavalie/audit-research/main/schemas/common.schema.json",
+  "title": "Shared $defs for the audit-directory records",
+  "description": "A library of reusable property schemas, not an instance shape of its own. Kept separate so grade, dates and hashes are defined exactly once.",
+
+  "$defs": {
+    "grade": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D"],
+      "description": "Source grade. A = primary registry, regulator or official market standard. B = verifiable third party or strong peer review. C = self-declared or industry grey literature. D = inferred by the agent, never supports a conclusion on its own. Distinct from extraction confidence: a grade A filing read by a weak pattern is still a weak reading."
+    },
+    "date_only": {
+      "type": "string",
+      "format": "date",
+      "description": "YYYY-MM-DD, a calendar date rather than an instant."
+    },
+    "date_time": { "type": "string", "format": "date-time" },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256. Constrained on purpose so a fixture with no real hash fails validation instead of passing any string."
+    },
+    "non_empty_id": { "type": "string", "minLength": 1 }
+  }
+}

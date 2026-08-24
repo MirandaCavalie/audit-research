@@ -1,0 +1,53 @@
+{
+  "brief_declared_entity_type": "reinsurer",
+  "business_classification": "pure_reinsurer",
+  "classification_basis": {
+    "extraction_confidence": 0.9,
+    "negative_signals": [
+      "reinsurance_recoverables",
+      "ceded_reinsurance",
+      "reinsurance_coverage_renewal"
+    ],
+    "observed_reinsurance_activities": [
+      "assumes_reinsurance_risk",
+      "purchases_or_cedes_reinsurance"
+    ],
+    "positive_signals": [
+      "provider_of_reinsurance"
+    ],
+    "section_id": "item_1_business",
+    "signal_id": "provider_of_reinsurance"
+  },
+  "domiciliary_state": null,
+  "entity_domicile_country": null,
+  "entity_incorporation_jurisdiction": "MO",
+  "filing_regime": "US_SEC",
+  "human_review_reasons": [],
+  "insurance_entity_id": "ie-rga-inc",
+  "legal_name": "Reinsurance Group of America, Incorporated",
+  "needs_human_review": false,
+  "observed_reinsurance_activities": [
+    "assumes_reinsurance_risk",
+    "purchases_or_cedes_reinsurance"
+  ],
+  "parent_entity_id": null,
+  "public_identifiers": [
+    {
+      "claim_id": "claim-742a6e1118bc9abe",
+      "scheme": "SEC_CIK",
+      "value": "0000898174"
+    }
+  ],
+  "regulator": null,
+  "reinsurance_role": "assumes_reinsurance_risk",
+  "research_scope_jurisdiction": "US",
+  "supporting_claim_ids": [
+    "claim-5e0eb998434c0d24",
+    "claim-742a6e1118bc9abe",
+    "claim-911aa6e80c84d936",
+    "claim-9b1cee3b3f69e340",
+    "claim-bcded54422215602"
+  ],
+  "verification_explanation": "The registrant is identified by its SEC Central Index Key and its own annual report states that it assumes reinsurance risk (pure_reinsurer, signal 'provider_of_reinsurance' in section 'item_1_business').",
+  "verification_status": "verified"
+}

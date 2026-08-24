@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Run outputs are generated artifacts: they embed archived source documents
+# and per-run provenance. Regenerate them, do not version them.
+/runs/

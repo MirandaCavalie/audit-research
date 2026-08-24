@@ -1,0 +1,27 @@
+{
+  "claim_id": "claim-9f406f502ba452df",
+  "claim_type": "evidence",
+  "confidence": 0.95,
+  "content_hash": "1a942bacee63d506be0e28935dd9372bb47acb605b6bcde102ae74cb37792ee9",
+  "created_at": "2026-08-24T18:06:28.518182Z",
+  "effective_from": null,
+  "effective_until": null,
+  "excerpt": "/s/ DELOITTE & TOUCHE LLP St. Louis, Missouri 175 Table of Contents February 20, 2026 We have served as the Company\u2019s auditor since 2000.",
+  "grade": "A",
+  "locator": {
+    "char_length": 137,
+    "char_offset": 907685,
+    "representation": "normalized_text_v1",
+    "rule_id": "auditor_signature_block"
+  },
+  "methodology_release_id": "firm-scout-audit-directory-v0",
+  "published_at": "2026-02-20",
+  "run_id": "firmscout-run-d7cb89965e9c4b03bf01d9f3b2a9d89c",
+  "source_claim_ids": [],
+  "source_content_hash": "4eecdee448e2a4aecb93f5833e7ae15cb3f94feaa231129517613bd214d3faa9",
+  "source_id": "sec-10k-0000898174-26-000006",
+  "source_publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/898174/000089817426000006/rga-20251231.htm",
+  "statement": "The audit report is signed by this firm, dated, and states the tenure start year. Value: /s/ DELOITTE & TOUCHE LLP St. Louis, Missouri 175 Table of Contents February 20, 2026 We have served as the Company\u2019s auditor since 2000.",
+  "subject": "audit_engagement.auditor_of_record"
+}

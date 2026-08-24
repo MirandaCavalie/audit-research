@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MirandaCavalie/audit-research/main/schemas/insurance_entity.schema.json",
+  "title": "InsuranceEntity (firm-scout)",
+  "description": "The audited-side counterparty of an AuditEngagement: the insurer, reinsurer, MGA, captive or broker whose primary filings name an audit provider. Distinct from a compliance audit's subject: here the entity is the SOURCE of evidence about a provider, not the subject of the audit. verification_status never encodes a negative judgement \u2014 an entity with no retrievable identifier is needs_evidence, never excluded.",
+  "type": "object",
+  "properties": {
+    "insurance_entity_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id"
+    },
+    "legal_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domiciliary_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "regulator": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Supervisor of the entity. `basis` states where the value came from \u2014 brief_declared is not the same as claim-backed.",
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "brief_declared",
+            "claim_backed"
+          ]
+        },
+        "claim_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "basis"
+      ]
+    },
+    "public_identifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scheme": {
+            "type": "string",
+            "enum": [
+              "SEC_CIK",
+              "NAIC_COMPANY_CODE",
+              "NAIC_GROUP_CODE",
+              "LEI",
+              "STATE_ENTITY_ID"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_id": {
+            "$ref": "common.schema.json#/$defs/non_empty_id"
+          }
+        },
+        "required": [
+          "scheme",
+          "value",
+          "claim_id"
+        ],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "parent_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "needs_evidence",
+        "conflicting_evidence"
+      ]
+    },
+    "verification_explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supporting_claim_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/non_empty_id"
+      },
+      "default": []
+    },
+    "filing_regime": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "US_SEC",
+        null
+      ],
+      "description": "The regime the source filing belongs to. Filing a 10-K with the SEC proves a filing regime, NOT a US domicile."
+    },
+    "entity_domicile_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Null until a source establishes it. Never inferred from the filing regime or from the brief."
+    },
+    "entity_incorporation_jurisdiction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Raw EDGAR state-of-incorporation code as filed (e.g. MO, D0, E9). Left unresolved to a country in this slice rather than guessed."
+    },
+    "business_classification": {
+      "type": "string",
+      "enum": [
+        "pure_reinsurer",
+        "insurance_and_reinsurance_group",
+        "insurance_holding_with_reinsurance_operations",
+        "cedent_only",
+        "unknown"
+      ],
+      "description": "What the filing says the entity IS. 'unknown' when no positive statement was found in the scanned sections \u2014 including when only ceded-reinsurance language was observed, because 'only cedes' is itself a conclusion that absence of a positive signal cannot establish. 'cedent_only' therefore requires a positive statement that the entity does not assume risk; no rule currently produces it."
+    },
+    "reinsurance_role": {
+      "type": "string",
+      "enum": [
+        "assumes_reinsurance_risk",
+        "purchases_or_cedes_reinsurance_only",
+        "mixed",
+        "unknown"
+      ],
+      "description": "Only assumes_reinsurance_risk puts an entity in this directory. Recoverables, ceded reinsurance and 'our reinsurers' never establish it, and never establish its negation either \u2014 they are recorded in observed_reinsurance_activities instead."
+    },
+    "classification_basis": {
+      "type": "object",
+      "description": "Which signal, in which section, at what extraction confidence. Extraction confidence is separate from the source grade: a grade A filing read by a weak pattern is still a weak reading.",
+      "properties": {
+        "signal_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "section_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extraction_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "positive_signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "negative_signals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_reinsurance_activities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "needs_human_review": {
+      "type": "boolean"
+    },
+    "human_review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observed_reinsurance_activities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "assumes_reinsurance_risk",
+          "purchases_or_cedes_reinsurance"
+        ]
+      },
+      "default": [],
+      "description": "What the filing lets us OBSERVE, kept separate from what it lets us CONCLUDE. Observing that an entity buys reinsurance is a fact; concluding that it only buys is not."
+    },
+    "brief_declared_entity_type": {
+      "type": "string",
+      "enum": [
+        "carrier",
+        "reinsurer",
+        "mga",
+        "mgu",
+        "coverholder",
+        "captive",
+        "mutual",
+        "broker",
+        "tpa",
+        "other"
+      ],
+      "description": "UNVERIFIED INPUT. What the research brief asserts this entity is, carried through so the hypothesis stays visible next to the finding. It is NOT evidence, it is never checked against the filing, and qualification must not read it: a seed declared 'reinsurer' whose filing never confirms assumed risk keeps this value while business_classification stays 'unknown'."
+    },
+    "research_scope_jurisdiction": {
+      "type": "string",
+      "minLength": 1,
+      "description": "UNVERIFIED INPUT. The jurisdictional scope of the research run (where we looked), not where the entity is. A Bermuda or Cayman registrant researched through SEC filings carries research_scope_jurisdiction 'US' and no US domicile whatsoever \u2014 see filing_regime, entity_incorporation_jurisdiction and entity_domicile_country for the real semantics."
+    }
+  },
+  "required": [
+    "brief_declared_entity_type",
+    "business_classification",
+    "insurance_entity_id",
+    "legal_name",
+    "reinsurance_role",
+    "research_scope_jurisdiction",
+    "verification_explanation",
+    "verification_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verification_status": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "verification_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "public_identifiers": {
+            "minItems": 1
+          },
+          "supporting_claim_ids": {
+            "minItems": 1
+          },
+          "reinsurance_role": {
+            "const": "assumes_reinsurance_risk"
+          }
+        },
+        "required": [
+          "public_identifiers",
+          "supporting_claim_ids",
+          "reinsurance_role"
+        ]
+      }
+    }
+  ]
+}

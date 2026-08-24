@@ -1,0 +1,104 @@
+# Extraction rules for the n=1 slice. Every rule is a deterministic pattern
+# over an archived document; none of them is an LLM judgement. Changing a rule
+# changes the rules hash recorded in the run manifest.
+version: 1
+
+rules:
+  - id: registrant_cik
+    source: submissions
+    kind: json_field
+    extraction_confidence: 1.0
+    key: cik
+    subject: insurance_entity.public_identifier.sec_cik
+    grade: A
+    statement: SEC EDGAR lists the registrant under this Central Index Key.
+
+  - id: registrant_legal_name
+    source: submissions
+    kind: json_field
+    extraction_confidence: 1.0
+    key: name
+    subject: insurance_entity.legal_name
+    grade: A
+    statement: SEC EDGAR records this registrant name.
+
+  - id: registrant_state_of_incorporation
+    source: submissions
+    kind: json_field
+    extraction_confidence: 1.0
+    key: stateOfIncorporation
+    subject: insurance_entity.state_of_incorporation
+    grade: A
+    statement: SEC EDGAR records the registrant's state of incorporation.
+
+  - id: registrant_sic_description
+    source: submissions
+    kind: json_field
+    extraction_confidence: 1.0
+    key: sicDescription
+    subject: insurance_entity.sic_description
+    grade: A
+    statement: SEC assigns this Standard Industrial Classification to the registrant.
+
+  - id: auditor_name
+    source: annual_report
+    kind: inline_xbrl
+    extraction_confidence: 1.0
+    tag: dei:AuditorName
+    subject: audit_provider.legal_name
+    grade: A
+    statement: The annual report tags this accounting firm as the registrant's auditor.
+
+  - id: auditor_firm_id
+    source: annual_report
+    kind: inline_xbrl
+    extraction_confidence: 1.0
+    tag: dei:AuditorFirmId
+    subject: audit_provider.registration.pcaob_firm_id
+    grade: A
+    statement: The annual report tags the auditor's PCAOB firm identifier.
+
+  - id: auditor_location
+    source: annual_report
+    kind: inline_xbrl
+    extraction_confidence: 1.0
+    tag: dei:AuditorLocation
+    subject: audit_provider.office_location
+    grade: A
+    statement: The annual report tags the office location that signed the audit report.
+
+  - id: auditor_signature_block
+    source: annual_report
+    kind: regex
+    extraction_confidence: 0.95
+    representation: normalized_text_v1
+    template_fields: [auditor_name]
+    pattern: >-
+      /s/\s+{auditor_name}\s+.{0,240}?(?P<report_date>[A-Z][a-z]{2,9}\s+\d{1,2},\s+\d{4})\s+We
+      have served as the Company.{0,80}?auditor since (?P<since_year>\d{4})\.
+    subject: audit_engagement.auditor_of_record
+    grade: A
+    statement: The audit report is signed by this firm, dated, and states the tenure start year.
+
+  - id: auditor_tenure_fallback
+    source: annual_report
+    kind: regex
+    extraction_confidence: 0.95
+    representation: normalized_text_v1
+    fallback_for: auditor_signature_block
+    pattern: We have served as the Company.{0,80}?auditor since (?P<since_year>\d{4})\.
+    subject: audit_engagement.auditor_of_record
+    grade: A
+    statement: The audit report states the year in which the current auditor's tenure began.
+
+  - id: accountant_changes_disclosure
+    source: annual_report
+    kind: regex
+    extraction_confidence: 0.95
+    representation: normalized_text_v1
+    pattern: >-
+      Item 9\.\s+CHANGES IN AND DISAGREEMENTS WITH ACCOUNTANTS[^.]{0,160}?\s(?P<statement>None\.)
+    subject: audit_engagement.accountant_changes_disclosure
+    grade: A
+    optional: true
+    statement: Item 9 affirmatively discloses no change in or disagreement with accountants.

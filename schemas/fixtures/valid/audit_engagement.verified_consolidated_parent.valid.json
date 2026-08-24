@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-08-21",
+  "audit_engagement_id": "eng-84b8c15d79896748",
+  "audit_provider_id": "ap-pcaob-34",
+  "audit_type": "external_financial_audit",
+  "confidence": 0.9,
+  "created_at": "2026-08-24T17:51:53.236852Z",
+  "currently_engaged": "unknown",
+  "currently_engaged_basis": "No source states the relationship at the as_of date. A recent filing evidences the audit of a completed fiscal period, not a continuing appointment.",
+  "effective_from": null,
+  "effective_until": null,
+  "engagement_recency": "recent",
+  "engagement_scope": "consolidated_parent",
+  "engagement_verification_status": "verified",
+  "evidence_grade": "A",
+  "explanation": "Every required field is supported by a dated primary filing; the engagement grade is the weakest required claim (A).",
+  "fiscal_period": {
+    "end": "2025-12-31",
+    "label": "FY2025",
+    "start": null
+  },
+  "insurance_entity_id": "ie-rga-inc",
+  "provider_location": "St. Louis, Missouri",
+  "provider_role": "auditor_of_record",
+  "rival_claim_ids": [],
+  "run_id": "firmscout-run-e4e18cf61fe5434e9d2c7b947df6f614",
+  "stated_at": "2026-02-20T00:00:00Z",
+  "superseded_by_engagement_id": null,
+  "supporting_claim_ids": [
+    "claim-742a6e1118bc9abe",
+    "claim-911aa6e80c84d936",
+    "claim-9aba3f3f54cd81f0",
+    "claim-9f406f502ba452df"
+  ],
+  "tenure_start_year": 2000
+}

@@ -1,0 +1,289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MirandaCavalie/audit-research/main/schemas/audit_engagement.schema.json",
+  "title": "AuditEngagement (firm-scout)",
+  "description": "The unit of truth of the directory: a cited relationship between one AuditProvider and one InsuranceEntity. Three orthogonal axes are modelled SEPARATELY on purpose. engagement_verification_status answers 'is the relationship evidenced?'; engagement_recency describes the FILING, not the relationship; currently_engaged answers 'does it hold at as_of?' and can only be 'true' when a source says so \u2014 never as a consequence of a recent filing. engagement_scope stops a consolidated-parent audit from being attributed to a statutory subsidiary. evidence_grade is the WEAKEST required claim (A > B > C > D), never the strongest.",
+  "type": "object",
+  "properties": {
+    "audit_engagement_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id"
+    },
+    "audit_provider_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id"
+    },
+    "insurance_entity_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id"
+    },
+    "audit_type": {
+      "type": "string",
+      "enum": [
+        "external_financial_audit",
+        "actuarial_audit",
+        "internal_audit_risk_advisory",
+        "regulatory_compliance_audit",
+        "claims_audit",
+        "it_cyber_audit"
+      ]
+    },
+    "provider_role": {
+      "type": "string",
+      "enum": [
+        "auditor_of_record",
+        "engagement_partner",
+        "appointed_actuary",
+        "examination_consulting_actuary",
+        "participating_firm"
+      ]
+    },
+    "engagement_scope": {
+      "type": "string",
+      "enum": [
+        "consolidated_parent",
+        "statutory_insurance_entity",
+        "specific_subsidiary",
+        "regulatory_examination",
+        "actuarial_opinion",
+        "unknown"
+      ],
+      "description": "What the primary document actually covers. Required: an engagement without a stated scope invites attributing a holding-company audit to a statutory subsidiary."
+    },
+    "provider_location": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fiscal_period": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/date_only"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/date_only"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "tenure_start_year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1800,
+      "maximum": 2200
+    },
+    "effective_from": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date_only"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "effective_until": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date_only"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "engagement_verification_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "needs_evidence",
+        "conflicting_evidence"
+      ]
+    },
+    "engagement_recency": {
+      "type": "string",
+      "enum": [
+        "recent",
+        "stale",
+        "superseded",
+        "unknown"
+      ]
+    },
+    "currently_engaged": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false",
+        "unknown"
+      ]
+    },
+    "currently_engaged_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_grade": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/grade"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "as_of": {
+      "$ref": "common.schema.json#/$defs/date_only"
+    },
+    "stated_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date_time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "explanation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supporting_claim_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/non_empty_id"
+      },
+      "default": []
+    },
+    "rival_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "superseded_by_engagement_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/date_time"
+    }
+  },
+  "required": [
+    "audit_engagement_id",
+    "audit_provider_id",
+    "insurance_entity_id",
+    "audit_type",
+    "provider_role",
+    "engagement_scope",
+    "fiscal_period",
+    "engagement_verification_status",
+    "engagement_recency",
+    "currently_engaged",
+    "currently_engaged_basis",
+    "confidence",
+    "as_of",
+    "explanation",
+    "run_id",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "engagement_verification_status": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "engagement_verification_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "supporting_claim_ids": {
+            "minItems": 1
+          },
+          "evidence_grade": {
+            "$ref": "common.schema.json#/$defs/grade"
+          }
+        },
+        "required": [
+          "supporting_claim_ids",
+          "evidence_grade"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "engagement_recency": {
+            "const": "superseded"
+          }
+        },
+        "required": [
+          "engagement_recency"
+        ]
+      },
+      "then": {
+        "required": [
+          "superseded_by_engagement_id"
+        ],
+        "properties": {
+          "superseded_by_engagement_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "currently_engaged": {
+            "const": "conflicting"
+          }
+        },
+        "required": [
+          "currently_engaged"
+        ]
+      },
+      "then": false
+    }
+  ]
+}

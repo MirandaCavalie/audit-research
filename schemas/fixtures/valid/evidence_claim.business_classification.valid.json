@@ -1,0 +1,30 @@
+{
+  "claim_id": "claim-911aa6e80c84d936",
+  "claim_type": "evidence",
+  "confidence": 0.9,
+  "content_hash": "1381369b41eac6c8eb2657aa67c4caa1a5abf0a42e49d4f240a84161174e2496",
+  "created_at": "2026-08-24T18:06:28.556309Z",
+  "effective_from": null,
+  "effective_until": null,
+  "excerpt": "terms \u201cCompany\u201d, \u201cwe\u201d, \u201cus\u201d and \u201cour\u201d in this Annual Report on Form 10-K refer to RGA and its subsidiaries. The Company is a leading global provider of traditional life and health, and asset-intensive reinsurance, with operations in the U.S., Latin America, Canada, Europe, the Middle East, Africa, Asia and Australia. Reinsurance is an arrangement under which an insurance company, the \u201creinsurer,\u201d agrees to indemnify another insurance company, the \u201cceding",
+  "grade": "A",
+  "locator": {
+    "char_length": 458,
+    "char_offset": 220604,
+    "matched_scope": "traditional life and health, and asset-intensive reinsurance, with operations in the U",
+    "representation": "normalized_text_v1",
+    "rule_id": "classification:provider_of_reinsurance",
+    "section_id": "item_1_business"
+  },
+  "methodology_release_id": "firm-scout-audit-directory-v0",
+  "published_at": "2026-02-20",
+  "run_id": "firmscout-run-d7cb89965e9c4b03bf01d9f3b2a9d89c",
+  "source_claim_ids": [],
+  "source_content_hash": "4eecdee448e2a4aecb93f5833e7ae15cb3f94feaa231129517613bd214d3faa9",
+  "source_id": "sec-10k-0000898174-26-000006",
+  "source_publisher": "U.S. Securities and Exchange Commission (EDGAR)",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/898174/000089817426000006/rga-20251231.htm",
+  "stated_at": "2026-02-20T00:00:00Z",
+  "statement": "The registrant's own annual report states that it assumes reinsurance risk (pure_reinsurer).",
+  "subject": "insurance_entity.business_classification"
+}

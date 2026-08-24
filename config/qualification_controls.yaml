@@ -1,0 +1,53 @@
+# Deterministic qualification rules. No LLM reads this file at runtime; the
+# engine does. Thresholds live here, never in Python and never in prose.
+methodology_release_id: firm-scout-audit-directory-v0
+status: proposed
+business_approval: pending
+
+engagement_controls:
+  - control_key: engagement_evidence_present
+    label: Verifiable engagement between an audit provider and an insurance entity
+    audit_type: external_financial_audit
+    min_grade: A
+    required_subjects:
+      - audit_provider.legal_name
+      - audit_engagement.auditor_of_record
+      - insurance_entity.public_identifier.sec_cik
+      # Not "entity_type": the brief declares that. This is the filing's own
+      # statement that the entity assumes reinsurance risk.
+      - insurance_entity.business_classification
+    on_missing: needs_evidence
+    on_conflict: conflicting_evidence
+
+recency:
+  # Recency describes the FILING, never the relationship.
+  max_age_days: 400
+
+currently_engaged:
+  # A recent filing proves the audit of a fiscal period happened. It does not
+  # prove the firm is still engaged today. "true" is unreachable from recency.
+  true_requires_subject: audit_engagement.current_relationship_confirmed
+  false_requires_any_subject:
+    - audit_engagement.terminated
+  default: unknown
+
+listing:
+  qualified_requires:
+    verified_engagement: true
+    min_evidence_grade: A
+    # The client must be VERIFIED as assuming reinsurance risk. The brief's
+    # declared entity_type is an input hypothesis and is deliberately absent
+    # from this list: a seed labelled "reinsurer" that the filing never
+    # confirms must not qualify anybody.
+    client_verification_status: verified
+    client_reinsurance_role: assumes_reinsurance_risk
+    client_business_classification_rejected: [cedent_only, unknown]
+    at_least_one_engagement_not_superseded: true
+  historical_when: all_verified_engagements_superseded
+  excluded_requires_positive_basis: true
+
+engagement_scope_by_source_form:
+  # The scope of what was audited comes from the document, not from a guess.
+  # A 10-K audit covers the consolidated registrant; it is never attributed to
+  # a statutory subsidiary without a primary source naming that subsidiary.
+  10-K: consolidated_parent

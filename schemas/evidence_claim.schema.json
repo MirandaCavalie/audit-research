@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MirandaCavalie/audit-research/main/schemas/evidence_claim.schema.json",
+  "title": "EvidenceClaim (claim_type: evidence | derived)",
+  "description": "A fact extracted from an archived source document: the verbatim excerpt that supports it, a locator that replays that excerpt from the stored bytes, the grade of the source and the confidence of the extraction. grade and the dates are top-level fields, never smuggled inside locator, which stays purely positional. claim_type='derived' covers a normalization over other claims and must name its source claims.",
+  "type": "object",
+  "properties": {
+    "claim_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id"
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "evidence",
+        "derived"
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The fact, normalized \u2014 never the raw excerpt verbatim."
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What this claim is about \u2014 a field path, a control_key, a dimension, or free text."
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id",
+      "description": "Not applicable to claim_type='practice' (see practice_claim.schema.json), which is why this schema, not the shared base alone, owns the requiredness rule below."
+    },
+    "methodology_release_id": {
+      "$ref": "common.schema.json#/$defs/non_empty_id",
+      "description": "schema.json instead, where there is no run_id to inherit it from."
+    },
+    "source_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "source_publisher": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "excerpt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "Verbatim quote \u2014contract.json's own limit on purpose."
+    },
+    "locator": {
+      "type": "object",
+      "description": "Purely positional (page/selector/offset-ish), matching frozen/evidence.contract.json's wire_tool_schema layer exactly. No claim metadata lives here anymore \u2014 see title description."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "grade": {
+      "$ref": "common.schema.json#/$defs/grade"
+    },
+    "published_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date_only"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "When the source document was published."
+    },
+    "stated_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date_time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "When the source communicated/affirmed the fact.notes.md."
+    },
+    "effective_from": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date_only"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "When the fact was/became true in the world \u2014 business validity start.md's ambiguous 'effective_at' to avoid colliding with the platform's own effective_at (stated_at above)."
+    },
+    "effective_until": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date_only"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "content_hash": {
+      "$ref": "common.schema.json#/$defs/content_hash",
+      "description": "md \u00a72), not the source document's hash."
+    },
+    "source_content_hash": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/content_hash"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "md SourceDocument.content_hash) \u2014 distinct from content_hash above. 'source/version provenance'."
+    },
+    "source_claim_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/non_empty_id"
+      },
+      "default": [],
+      "description": "Required non-empty for claim_type='derived' (see conditional below) \u2014 'los DerivedClaims deben referenciar claims fuente'.notes.md and the cross-fixture check in scripts/validate_contract.py."
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/date_time"
+    }
+  },
+  "required": [
+    "claim_id",
+    "claim_type",
+    "statement",
+    "subject",
+    "confidence",
+    "grade",
+    "content_hash",
+    "created_at"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "claim_type": {
+            "const": "evidence"
+          }
+        },
+        "required": [
+          "claim_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "run_id",
+          "source_id",
+          "excerpt",
+          "published_at",
+          "stated_at"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "claim_type": {
+            "const": "derived"
+          }
+        },
+        "required": [
+          "claim_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "run_id",
+          "source_claim_ids"
+        ],
+        "properties": {
+          "source_claim_ids": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "brief_id": "us-reinsurance-audit-providers-n10",
+  "description": "N=10 slice: audit providers evidenced in the SEC filings of ten reinsurance groups. Seeds carry name and CIK only; the reinsurer classification must be confirmed from each filing. brief_declared_entity_type and research_scope_jurisdiction are unverified inputs; the filing decides.",
+  "methodology_release_id": "firm-scout-audit-directory-v0",
+  "jurisdictions": [
+    "US"
+  ],
+  "client_types": [
+    "reinsurer"
+  ],
+  "audit_types": [
+    "external_financial_audit"
+  ],
+  "inclusion_floor": {
+    "min_grade": "A",
+    "require_client_type_match": true
+  },
+  "recency_max_age_days": 400,
+  "entity_granularity": "member_firm",
+  "discovery": {
+    "mode": "entity_first_document_traversal",
+    "fan_out": false
+  },
+  "insurance_entities": [
+    {
+      "insurance_entity_id": "ie-rga-inc",
+      "legal_name": "Reinsurance Group of America, Incorporated",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0000898174",
+      "sec_ticker": "RGA",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-everest-group",
+      "legal_name": "Everest Group, Ltd.",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0001095073",
+      "sec_ticker": "EG",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-renaissancere",
+      "legal_name": "RenaissanceRe Holdings Ltd.",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0000913144",
+      "sec_ticker": "RNR",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-arch-capital",
+      "legal_name": "Arch Capital Group Ltd.",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0000947484",
+      "sec_ticker": "ACGL",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-siriuspoint",
+      "legal_name": "SiriusPoint Ltd.",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0001576018",
+      "sec_ticker": "SPNT",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-greenlight-re",
+      "legal_name": "Greenlight Capital Re, Ltd.",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0001385613",
+      "sec_ticker": "GLRE",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-oxbridge-re",
+      "legal_name": "Oxbridge Re Holdings Limited",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0001584831",
+      "sec_ticker": "OXBR",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-hamilton-insurance-group",
+      "legal_name": "Hamilton Insurance Group, Ltd.",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0001593275",
+      "sec_ticker": "HG",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-markel-group",
+      "legal_name": "Markel Group Inc.",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0001096343",
+      "sec_ticker": "MKL",
+      "in_scope": true
+    },
+    {
+      "insurance_entity_id": "ie-wr-berkley",
+      "legal_name": "W. R. Berkley Corporation",
+      "brief_declared_entity_type": "reinsurer",
+      "research_scope_jurisdiction": "US",
+      "sec_cik": "0000011544",
+      "sec_ticker": "WRB",
+      "in_scope": true
+    }
+  ],
+  "excluded_provider_ids": [],
+  "excluded_provider_names": []
+}

@@ -1,0 +1,38 @@
+# Curated network labels. A mapping applies only when the PCAOB firm id AND the
+# normalized legal name both match — see firm_scout.identity.NetworkRegistry.
+# A network is never an AuditProvider and never a party to an engagement.
+version: 1
+
+networks:
+  - network_id: net-deloitte
+    display_name: Deloitte Touche Tohmatsu Limited network
+  - network_id: net-ey
+    display_name: Ernst & Young Global Limited network
+  - network_id: net-kpmg
+    display_name: KPMG International Limited network
+  - network_id: net-pwc
+    display_name: PricewaterhouseCoopers International Limited network
+
+# Every entry below was observed as an (auditor name, PCAOB firm id) pair in an
+# archived SEC filing. Same network, different firm id = DIFFERENT providers:
+# PricewaterhouseCoopers LLP (238) and PricewaterhouseCoopers Ltd. (1403) are
+# two member firms and are never merged.
+member_firms:
+  - pcaob_firm_id: "34"
+    legal_name: DELOITTE & TOUCHE LLP
+    network_id: net-deloitte
+  - pcaob_firm_id: "5230"
+    legal_name: Deloitte Ltd.
+    network_id: net-deloitte
+  - pcaob_firm_id: "185"
+    legal_name: KPMG LLP
+    network_id: net-kpmg
+  - pcaob_firm_id: "238"
+    legal_name: PricewaterhouseCoopers LLP
+    network_id: net-pwc
+  - pcaob_firm_id: "1403"
+    legal_name: PricewaterhouseCoopers Ltd.
+    network_id: net-pwc
+  - pcaob_firm_id: "1277"
+    legal_name: Ernst & Young Ltd.
+    network_id: net-ey
